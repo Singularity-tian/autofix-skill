@@ -1,0 +1,23 @@
+{
+  "skill_name": "autofix",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Set up autofix for my project. It's a Node.js daemon deployed on Railway using pnpm. I use Azure Foundry for the Claude API (ANTHROPIC_FOUNDRY_API_KEY and ANTHROPIC_FOUNDRY_BASE_URL). The project has pnpm typecheck but no tests.",
+      "expected_output": "Should generate 4 files: .github/workflows/autofix.yml, scripts/autofix/fetch-logs.sh (Railway CLI), scripts/autofix/extract-errors.mjs, scripts/autofix/build-prompt.mjs. Workflow should use use_foundry: true and pass foundry env vars. Should use pnpm not npm. Should guide user through adding Railway + Foundry secrets.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "I want to set up automatic error monitoring for my Next.js app deployed on Vercel. When errors happen in production, I want Claude to fix them and open PRs. I have a standard Anthropic API key.",
+      "expected_output": "Should generate 4 files with Vercel-specific log fetching (REST API with VERCEL_TOKEN). Workflow should use anthropic_api_key input (not foundry). Should include Vercel-specific ignore patterns (NEXT_REDIRECT, NEXT_NOT_FOUND). Should guide through Vercel + Anthropic secrets.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "My project has a Railway worker process and a Vercel frontend. Both are having production errors. Can you set up something that monitors both and auto-fixes bugs? I use yarn and have jest tests. Claude API is standard Anthropic.",
+      "expected_output": "Should generate files that fetch from both Railway and Vercel, combine logs, then extract/fix. Should use yarn not npm/pnpm. Allowed tools should include running jest tests. Should guide through secrets for both Railway and Vercel plus Anthropic API key.",
+      "files": []
+    }
+  ]
+}
